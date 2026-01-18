@@ -1,10 +1,7 @@
 function Task(props) {
   return (
     <>
-      <div
-        className="bg-blue-400 mx-8 lg:mx-24 my-4 py-2 px-3 rounded-sm self-stretch"
-        key={props.task.id}
-      >
+      <div className="bg-blue-400 mx-8 lg:mx-24 my-4 py-2 px-3 rounded-sm self-stretch">
         <div className="flex flex-col gap-4 md:flex-row">
           <div className="flex flex-col gap-4 md:flex-row">
             <button

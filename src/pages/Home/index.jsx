@@ -12,7 +12,9 @@ class TaskC {
   }
 }
 function Home() {
-  const [tasks, setTasks] = useState([]);
+  const tasksDB = localStorage.getItem("tasks");
+  const [tasks, setTasks] = useState(JSON.parse(tasksDB) ?? []);
+
   const [errorMsg, setErrorMsg] = useState("");
   const [completeMsg, setCompleteMsg] = useState("");
   const [deleteMsg, setDeleteMsg] = useState("");
@@ -29,11 +31,13 @@ function Home() {
     const newTask = new TaskC(Date.now(), taskDescripiton);
     let newTasksList = [...tasks, newTask];
     setTasks(newTasksList);
+    localStorage.setItem("tasks", JSON.stringify(newTasksList));
   }
 
   function deleteTask(id) {
     const updatedTasksList = tasks.filter((t) => t.id != id);
     setTasks(updatedTasksList);
+    localStorage.setItem("tasks", JSON.stringify(updatedTasksList));
     setErrorMsg("");
     setDeleteMsg("Task Deleted Successfully ❎❎");
     setTimeout(() => {
@@ -50,7 +54,7 @@ function Home() {
         setCompleteMsg("Great work 🎯🐱‍🏍🎉");
         setTimeout(() => {
           setCompleteMsg("");
-        }, 2000);
+        }, 1000);
 
         return t;
       }
@@ -58,6 +62,7 @@ function Home() {
     });
 
     setTasks(updatedTasksList);
+    localStorage.setItem("tasks", JSON.stringify(updatedTasksList));
   }
 
   return (
@@ -66,10 +71,17 @@ function Home() {
         <div className="bg-blue-200 py-4 flex justify-center self-stretch">
           <div className="max-w-md flex flex-col justify-center items-center w-full">
             <h1 className="mb-5 text-4xl font-bold text-blue-500">TO-DO APP</h1>
+
             <input
               type="text"
               placeholder="Enter a task"
               className="input input-primary mb-4"
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  addTask(e.target.value);
+                  e.target.value = "";
+                }
+              }}
             />
             {errorMsg != "" && (
               <span className="text-red-600 text-xl font-bold mb-3">
@@ -103,6 +115,7 @@ function Home() {
           {tasks.map((t) => {
             return (
               <Task
+                key={t.id}
                 task={t}
                 completeHandler={completeTask}
                 deleteHandler={deleteTask}
