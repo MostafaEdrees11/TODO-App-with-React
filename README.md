@@ -17,5 +17,4 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Result Video
 
-https://github.com/user-attachments/assets/5885814f-05d0-4b59-8700-e1ae2a99a1ec
-
+https://github.com/user-attachments/assets/2ab1cd82-0e5f-4e2b-811d-19698c1946ff
